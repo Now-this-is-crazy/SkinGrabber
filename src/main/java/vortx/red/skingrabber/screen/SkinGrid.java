@@ -97,7 +97,10 @@ final class SkinGrid extends AbstractScrollArea {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+
         SkinTile hovered = findTileAt(mouseX, mouseY);
 
         graphics.enableScissor(getX(), getY(), getRight(), getBottom());
@@ -119,7 +122,7 @@ final class SkinGrid extends AbstractScrollArea {
             graphics.requestCursor(CursorTypes.POINTING_HAND);
         }
 
-        extractScrollbar(graphics, mouseX, mouseY);
+        extractScrollbar(graphics);
 
         if (hovered != null && hovered.isNameCut()) {
             graphics.setTooltipForNextFrame(font, hovered.getSkin().name(), mouseX, mouseY);

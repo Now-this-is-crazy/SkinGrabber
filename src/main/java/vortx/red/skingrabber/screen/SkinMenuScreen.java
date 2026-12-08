@@ -223,21 +223,21 @@ public final class SkinMenuScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
         if (!picking) {
-            super.extractBackground(graphics, mouseX, mouseY, partialTick);
+            super.extractBackground(graphics);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (picking) {
-            extractPicking(graphics, mouseX, mouseY);
+            extractPicking(graphics);
 
             return;
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, TITLE_Y, CommonColors.WHITE);
 
         if (grid != null && grid.isEmpty()) {
@@ -251,7 +251,10 @@ public final class SkinMenuScreen extends Screen {
         }
     }
 
-    private void extractPicking(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractPicking(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+
         hoveredAvatar = SkinTargetFinder.findUnderCursor(minecraft, mouseX, mouseY);
         TargetHighlight.set(hoveredAvatar);
 

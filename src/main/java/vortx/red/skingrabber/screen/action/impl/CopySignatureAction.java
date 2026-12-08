@@ -7,6 +7,7 @@ import vortx.red.skingrabber.screen.action.SkinAction;
 import vortx.red.skingrabber.screen.action.Availability;
 import vortx.red.skingrabber.skin.GrabbedSkin;
 
+import java.util.Objects;
 import java.util.Optional;
 
 public final class CopySignatureAction implements SkinAction {
@@ -30,7 +31,7 @@ public final class CopySignatureAction implements SkinAction {
 
     @Override
     public Optional<Component> perform(Minecraft minecraft, Screen screen, GrabbedSkin skin) {
-        minecraft.keyboardHandler.setClipboard(skin.getSignature());
+        minecraft.keyboardHandler.setClipboard(Objects.requireNonNull(skin.getSignature()));
 
         return Optional.of(CopyAction.COPIED);
     }

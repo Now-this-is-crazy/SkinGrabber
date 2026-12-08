@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -98,7 +99,7 @@ public record GrabbedSkin(
     }
 
     public boolean hasSignature() {
-        return property.hasSignature() && !property.signature().isEmpty();
+        return property.hasSignature() && !Objects.requireNonNull(property.signature()).isEmpty();
     }
 
     public @Nullable String getSignature() {

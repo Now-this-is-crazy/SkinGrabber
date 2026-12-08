@@ -12,6 +12,7 @@ import vortx.red.skingrabber.screen.action.Availability;
 import vortx.red.skingrabber.skin.GrabbedSkin;
 import vortx.red.skingrabber.skin.PlayerHeads;
 
+import java.util.Objects;
 import java.util.Optional;
 
 public final class GetHeadAction implements SkinAction {
@@ -51,11 +52,11 @@ public final class GetHeadAction implements SkinAction {
 
     @Override
     public Optional<Component> perform(Minecraft minecraft, Screen screen, GrabbedSkin skin) {
-        Inventory inventory = minecraft.player.getInventory();
+        Inventory inventory = Objects.requireNonNull(minecraft.player).getInventory();
         int slot = inventory.getFreeSlot();
         ItemStack head = PlayerHeads.createHead(skin);
         inventory.setItem(slot, head);
-        minecraft.gameMode.handleCreativeModeItemAdd(head, toMenuSlot(slot));
+        Objects.requireNonNull(minecraft.gameMode).handleCreativeModeItemAdd(head, toMenuSlot(slot));
 
         return Optional.of(ADDED);
     }

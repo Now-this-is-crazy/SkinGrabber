@@ -6,7 +6,6 @@ import net.minecraft.client.gui.components.PlayerSkinWidget;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.PartNames;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
