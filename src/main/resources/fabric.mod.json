@@ -3,7 +3,7 @@
 	"id": "skingrabber",
 	"version": "${version}",
 	"name": "Skin Grabber",
-	"description": "Grabs the skin of the nearest player, /grabskin",
+	"description": "Grab the skin of any player, /grabskin",
 	"authors": [
 		"RedVortex"
 	],
@@ -19,8 +19,14 @@
 			"vortx.red.skingrabber.SkinGrabber"
 		]
 	},
+	"accessWidener": "skingrabber.classtweaker",
+	"mixins": [
+		"skingrabber.mixins.json"
+	],
 	"depends": {
 		"java": ">=25",
+		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
 		"fabric-api": "*"
 	}
 }

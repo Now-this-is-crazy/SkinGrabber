@@ -6,8 +6,8 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
-repositories {
-	maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
+loom {
+	accessWidenerPath = file("src/main/resources/skingrabber.classtweaker")
 }
 
 dependencies {
@@ -16,9 +16,6 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-
-	runtimeOnly "me.djtheredstoner:DevAuth-fabric:1.2.2"
-	
 }
 
 processResources {
